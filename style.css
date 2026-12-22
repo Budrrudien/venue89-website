@@ -21,7 +21,11 @@ html, body {
   background: var(--bg);
   color: var(--text);
   font-family: var(--font-sans);
-  overflow: hidden; /* Scrolling happens inside .snap-container */
+}
+
+/* Lock outer scroll only on the snap-scroll homepage */
+body:has(.snap-container) {
+  overflow: hidden;
 }
 
 /* ===== Fixed Navbar ===== */
@@ -139,11 +143,22 @@ html, body {
   max-width: 760px;
 }
 
-.hero h1 {
+.hero-brand {
   font-family: var(--font-serif);
-  font-size: clamp(2.8rem, 5.5vw, 4.5rem);
+  font-size: clamp(3rem, 6vw, 4.8rem);
+  font-weight: 500;
+  line-height: 1.1;
+  color: var(--gold-dark);
+  margin-bottom: 12px;
+  letter-spacing: 0.01em;
+}
+
+.hero-headline {
+  font-family: var(--font-serif);
+  font-size: clamp(2.6rem, 5vw, 4.2rem);
   font-weight: 400;
   line-height: 1.12;
+  color: var(--text);
   margin-bottom: 24px;
 }
 
@@ -233,6 +248,13 @@ html, body {
   font-weight: 400;
 }
 
+#status {
+  color: var(--muted);
+  font-size: 0.9rem;
+  margin-top: 8px;
+}
+
+#gallery,
 .gallery-grid {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
@@ -242,10 +264,11 @@ html, body {
   margin: 0 auto;
 }
 
-.gallery-grid figure {
+figure {
   margin: 0;
 }
 
+#gallery img,
 .gallery-grid img {
   width: 100%;
   aspect-ratio: 4 / 3;
@@ -255,7 +278,7 @@ html, body {
   display: block;
 }
 
-.gallery-grid figcaption {
+figcaption {
   margin-top: 8px;
   font-size: 0.85rem;
   color: var(--muted);
@@ -333,6 +356,54 @@ html, body {
 .footer-bottom a {
   color: var(--muted);
   text-decoration: none;
+}
+
+/* ===== Admin Page Styles ===== */
+form {
+  display: grid;
+  gap: 1rem;
+  max-width: 24rem;
+  margin: 1.5rem 0;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+input, button {
+  font: inherit;
+  padding: 0.65rem 0.85rem;
+  display: block;
+  width: 100%;
+  border-radius: 6px;
+}
+
+input {
+  border: 1px solid var(--border);
+  background: #ffffff;
+  color: var(--text);
+}
+
+button {
+  background: var(--gold);
+  color: #1c1c1c;
+  border: 0;
+  cursor: pointer;
+  width: auto;
+  font-weight: 500;
+  border-radius: 999px;
+  padding: 0.65rem 1.5rem;
+  transition: background 0.2s;
+}
+
+button:hover {
+  background: var(--gold-dark);
+  color: #ffffff;
+}
+
+:focus-visible {
+  outline: 3px solid var(--gold);
+  outline-offset: 2px;
 }
 
 /* ===== Mobile Responsive ===== */
