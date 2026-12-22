@@ -1,0 +1,15 @@
+:root{--plum:#3b1f2b;--paper:#f7f6f4;--saffron:#d99a2b}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--plum);font-family:"Bricolage Grotesque",system-ui,sans-serif}
+header{background:var(--plum);color:var(--paper);padding:3rem 5vw;border-bottom:8px solid var(--saffron)}
+h1{margin:0;font-size:clamp(2.5rem,9vw,6rem);line-height:1}
+main{padding:2rem 5vw}
+#gallery{columns:3 260px;column-gap:1rem}
+figure{margin:0 0 1rem;break-inside:avoid}
+img{display:block;width:100%}
+figcaption{padding:.4rem 0}
+form{display:grid;gap:1rem;max-width:22rem;margin-bottom:1.5rem}
+[hidden]{display:none}
+input,button{font:inherit;padding:.6rem;display:block;width:100%}
+button{background:var(--plum);color:var(--paper);border:0;cursor:pointer;width:auto}
+:focus-visible{outline:3px solid var(--saffron)}

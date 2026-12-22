@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Manage gallery — The Venue 89</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header><h1>Manage gallery</h1></header>
+<main>
+<p id="status" role="status"></p>
+<form id="login">
+  <label>Email <input type="email" id="email" required autocomplete="username"></label>
+  <label>Password <input type="password" id="password" required autocomplete="current-password"></label>
+  <button>Sign in</button>
+</form>
+<section id="panel" hidden>
+  <form id="upload">
+    <label>Photo (JPG, PNG or WebP, up to 5 MB) <input type="file" id="file" accept="image/jpeg,image/png,image/webp" required></label>
+    <label>Caption <input id="caption" maxlength="120"></label>
+    <button>Upload photo</button>
+  </form>
+  <button id="logout">Sign out</button>
+  <div id="gallery"></div>
+</section>
+</main>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
+<script src="config.js"></script>
+<script src="admin.js"></script>
+</body>
+</html>
