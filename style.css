@@ -21,11 +21,7 @@ html, body {
   background: var(--bg);
   color: var(--text);
   font-family: var(--font-sans);
-}
-
-/* Lock outer scroll only on the snap-scroll homepage */
-body:has(.snap-container) {
-  overflow: hidden;
+  overflow: hidden; /* Scrolling happens inside .snap-container */
 }
 
 /* ===== Fixed Navbar ===== */
@@ -237,13 +233,6 @@ body:has(.snap-container) {
   font-weight: 400;
 }
 
-#status {
-  color: var(--muted);
-  font-size: 0.9rem;
-  margin-top: 8px;
-}
-
-#gallery,
 .gallery-grid {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
@@ -253,11 +242,10 @@ body:has(.snap-container) {
   margin: 0 auto;
 }
 
-figure {
+.gallery-grid figure {
   margin: 0;
 }
 
-#gallery img,
 .gallery-grid img {
   width: 100%;
   aspect-ratio: 4 / 3;
@@ -267,7 +255,7 @@ figure {
   display: block;
 }
 
-figcaption {
+.gallery-grid figcaption {
   margin-top: 8px;
   font-size: 0.85rem;
   color: var(--muted);
@@ -345,54 +333,6 @@ figcaption {
 .footer-bottom a {
   color: var(--muted);
   text-decoration: none;
-}
-
-/* ===== Admin Page Styles (keeps admin.html working cleanly) ===== */
-form {
-  display: grid;
-  gap: 1rem;
-  max-width: 24rem;
-  margin: 1.5rem 0;
-}
-
-[hidden] {
-  display: none !important;
-}
-
-input, button {
-  font: inherit;
-  padding: 0.65rem 0.85rem;
-  display: block;
-  width: 100%;
-  border-radius: 6px;
-}
-
-input {
-  border: 1px solid var(--border);
-  background: #ffffff;
-  color: var(--text);
-}
-
-button {
-  background: var(--gold);
-  color: #1c1c1c;
-  border: 0;
-  cursor: pointer;
-  width: auto;
-  font-weight: 500;
-  border-radius: 999px;
-  padding: 0.65rem 1.5rem;
-  transition: background 0.2s;
-}
-
-button:hover {
-  background: var(--gold-dark);
-  color: #ffffff;
-}
-
-:focus-visible {
-  outline: 3px solid var(--gold);
-  outline-offset: 2px;
 }
 
 /* ===== Mobile Responsive ===== */

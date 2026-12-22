@@ -1,13 +1,13 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>The Venue 89 — Bespoke Catering</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
 </head>
 <body>
 
@@ -17,7 +17,7 @@
     <nav class="nav-links">
       <a href="#plated">Menu</a>
       <a href="#garden">Services</a>
-      <a href="#gallery-section">Gallery</a>
+      <a href="#gallery">Gallery</a>
       <a href="#contact">Contact</a>
       <a href="#contact" class="btn-gold">Book a tasting</a>
     </nav>
@@ -29,7 +29,7 @@
     <!-- 1. Hero -->
     <section id="hero" class="snap-section hero">
       <div class="hero-content">
-        <h1>Elegant catering for every<br>cherished occasion</h1>
+        <h1>Elegant catering for every<br />cherished occasion</h1>
         <p class="subtitle">
           We bring refined culinary artistry and meticulous service to your private
           events, creating moments that linger on the palate and in the memory.
@@ -52,10 +52,10 @@
             journeys that celebrate the season. From heirloom vegetables to
             sustainably sourced proteins, every plate is a canvas.
           </p>
-          <a href="#gallery-section" class="link-arrow">View Menu →</a>
+          <a href="#gallery" class="link-arrow">View Menu →</a>
         </div>
         <div class="feature-image">
-          <img src="https://images.unsplash.com/photo-1544025162-d76694265947?auto=format&fit=crop&w=900&q=80" alt="Plated seasonal dinner">
+          <img src="https://images.unsplash.com/photo-1544025162-d76694265947?auto=format&fit=crop&w=900&q=80" alt="Plated seasonal dinner" />
         </div>
       </div>
     </section>
@@ -71,10 +71,10 @@
             ensure your outdoor celebration is as seamless as it is beautiful.
             Custom cocktails and light bites served under the canopy.
           </p>
-          <a href="#gallery-section" class="link-arrow">View Menu →</a>
+          <a href="#gallery" class="link-arrow">View Menu →</a>
         </div>
         <div class="feature-image">
-          <img src="https://images.unsplash.com/photo-1519225421980-715cb0215aed?auto=format&fit=crop&w=900&q=80" alt="Outdoor garden reception table">
+          <img src="https://images.unsplash.com/photo-1519225421980-715cb0215aed?auto=format&fit=crop&w=900&q=80" alt="Outdoor garden reception table" />
         </div>
       </div>
     </section>
@@ -90,10 +90,10 @@
             conversation. Each board is curated with house-made preserves,
             honeycomb, and small-batch crackers.
           </p>
-          <a href="#gallery-section" class="link-arrow">View Menu →</a>
+          <a href="#gallery" class="link-arrow">View Menu →</a>
         </div>
         <div class="feature-image">
-          <img src="https://images.unsplash.com/photo-1626200419199-391ae4be7a41?auto=format&fit=crop&w=900&q=80" alt="Artisanal grazing board">
+          <img src="https://images.unsplash.com/photo-1626200419199-391ae4be7a41?auto=format&fit=crop&w=900&q=80" alt="Artisanal grazing board" />
         </div>
       </div>
     </section>
@@ -109,12 +109,89 @@
             team moves effortlessly through the crowd, ensuring every guest
             experiences our signature warmth.
           </p>
-          <a href="#gallery-section" class="link-arrow">View Menu →</a>
+          <a href="#gallery" class="link-arrow">View Menu →</a>
         </div>
         <div class="feature-image">
-          <img src="https://images.unsplash.com/photo-1555244162-803834f70033?auto=format&fit=crop&w=900&q=80" alt="Passed hors d'oeuvres">
+          <img src="https://images.unsplash.com/photo-1555244162-803834f70033?auto=format&fit=crop&w=900&q=80" alt="Passed hors d'oeuvres" />
         </div>
       </div>
     </section>
 
-    <!-- 6. Sweet Endings
+    <!-- 6. Sweet Endings (Text Left, Image Right) -->
+    <section id="desserts" class="snap-section feature">
+      <div class="feature-grid">
+        <div class="feature-text">
+          <span class="eyebrow">Sweet Endings</span>
+          <h2>Patisserie &amp; Dessert Bars</h2>
+          <p>
+            Finish the evening on a high note with our bespoke dessert
+            selections. From delicate macarons to decadent chocolate tarts,
+            each sweet is handcrafted with precision.
+          </p>
+          <a href="#gallery" class="link-arrow">View Menu →</a>
+        </div>
+        <div class="feature-image">
+          <img src="https://images.unsplash.com/photo-1488477181946-6428a0291777?auto=format&fit=crop&w=900&q=80" alt="Patisserie and desserts" />
+        </div>
+      </div>
+    </section>
+
+    <!-- 7. Live Supabase Photo Gallery -->
+    <section id="gallery" class="snap-section gallery-section">
+      <div class="gallery-header">
+        <span class="eyebrow">Our Portfolio</span>
+        <h2>Moments We've Crafted</h2>
+      </div>
+      <!-- Your existing gallery.js populates this automatically -->
+      <div id="gallery-grid" class="gallery-grid"></div>
+    </section>
+
+    <!-- 8. Call to Action + Footer -->
+    <section id="contact" class="snap-section contact-section">
+      <div class="cta-block">
+        <h2>Let's create something extraordinary together</h2>
+        <p class="subtitle">
+          Whether it's an intimate dinner or a grand gala, our team is ready to
+          bring your vision to life with impeccable taste.
+        </p>
+        <a href="mailto:hello@thevenue89.com" class="btn-gold">Request a quote</a>
+      </div>
+
+      <footer class="site-footer">
+        <div class="footer-grid">
+          <div class="footer-brand">
+            <span class="logo">The Venue 89</span>
+            <p>Curating exceptional culinary experiences for discerning clients.</p>
+          </div>
+          <div>
+            <h4>Address</h4>
+            <p>124 Culinary Heights Blvd<br />Suite 400, Your City<br />Postal Code</p>
+          </div>
+          <div>
+            <h4>Contact</h4>
+            <p>+27 (0)00 000 0000<br />hello@thevenue89.com<br />@thevenue89</p>
+          </div>
+          <div>
+            <h4>Follow Us</h4>
+            <p class="social-links">
+              <a href="#">Instagram</a>
+              <a href="#">Facebook</a>
+              <a href="#">Pinterest</a>
+            </p>
+          </div>
+        </div>
+        <div class="footer-bottom">
+          <span>© 2026 THE VENUE 89. ALL RIGHTS RESERVED.</span>
+          <span><a href="#">PRIVACY POLICY</a> / <a href="#">TERMS OF SERVICE</a></span>
+        </div>
+      </footer>
+    </section>
+
+  </main>
+
+  <!-- Supabase Scripts (Keep your existing connection working) -->
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="config.js"></script>
+  <script src="gallery.js"></script>
+</body>
+</html>
