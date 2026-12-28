@@ -332,15 +332,30 @@ figcaption {
   line-height: 1.7;
 }
 
+.social-links {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin-top: 6px;
+}
+
 .social-links a {
-  display: inline-block;
-  margin-right: 12px;
-  color: var(--muted);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
   text-decoration: none;
+  transition: transform 0.2s, opacity 0.2s;
+}
+
+.social-links img {
+  width: 28px;
+  height: 28px;
+  display: block;
 }
 
 .social-links a:hover {
-  color: var(--gold-dark);
+  transform: translateY(-2px);
+  opacity: 0.85;
 }
 
 .footer-bottom {
