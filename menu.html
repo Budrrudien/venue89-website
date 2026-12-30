@@ -140,13 +140,39 @@
       </div>
     </section>
 
-    <!-- Bottom Call to Action -->
+    <!-- Bottom Call to Action & Menu Builder -->
     <section class="menu-cta">
       <h2>Ready to customize your menu?</h2>
       <p class="subtitle">
-        Reach out to us on WhatsApp with your event date and guest count for a tailored quote.
+        Build your preferred selection below, then send it directly to us on
+        WhatsApp for a tailored quote.
       </p>
+
+      <div class="menu-builder">
+        <div class="builder-field">
+          <label for="starter-select">Starter</label>
+          <select id="starter-select">
+            <option value="None">None — Skip Starter</option>
+          </select>
+        </div>
+
+        <div class="builder-field">
+          <label for="main-select">Main</label>
+          <select id="main-select">
+            <option value="None">None — Skip Main</option>
+          </select>
+        </div>
+
+        <div class="builder-field">
+          <label for="dessert-select">Dessert</label>
+          <select id="dessert-select">
+            <option value="None">None — Skip Dessert</option>
+          </select>
+        </div>
+      </div>
+
       <a
+        id="whatsapp-quote-btn"
         href="https://wa.me/27742540754?text=Hi%20The%20Venue%2089!%20I%27d%20like%20to%20request%20a%20quote%20for%20an%20event."
         class="btn-gold btn-whatsapp"
         target="_blank"
@@ -186,6 +212,55 @@
     if (hash && document.getElementById(hash)) {
       showCategory(hash);
     }
+
+    // Auto-populate dropdowns from menu sections and sync WhatsApp link
+    (function () {
+      const courseMap = [
+        { sectionId: 'starters', selectId: 'starter-select' },
+        { sectionId: 'mains', selectId: 'main-select' },
+        { sectionId: 'desserts', selectId: 'dessert-select' }
+      ];
+
+      courseMap.forEach(({ sectionId, selectId }) => {
+        const section = document.getElementById(sectionId);
+        const select = document.getElementById(selectId);
+        if (!section || !select) return;
+
+        section.querySelectorAll('.menu-item h3').forEach((heading) => {
+          const item = heading.closest('.menu-item');
+          const priceEl = item ? item.querySelector('.menu-price') : null;
+          const name = heading.textContent.trim();
+          const price = priceEl ? ` (${priceEl.textContent.trim()})` : '';
+
+          const option = document.createElement('option');
+          option.value = name;
+          option.textContent = name + price;
+          select.appendChild(option);
+        });
+      });
+
+      const waBtn = document.getElementById('whatsapp-quote-btn');
+      const starterSelect = document.getElementById('starter-select');
+      const mainSelect = document.getElementById('main-select');
+      const dessertSelect = document.getElementById('dessert-select');
+
+      function updateWhatsAppLink() {
+        const message = [
+          "Hi The Venue 89! I'd like to request a quote with these menu choices:",
+          `• Starter: ${starterSelect.value}`,
+          `• Main: ${mainSelect.value}`,
+          `• Dessert: ${dessertSelect.value}`
+        ].join('\n');
+
+        waBtn.href = `https://wa.me/27742540754?text=${encodeURIComponent(message)}`;
+      }
+
+      [starterSelect, mainSelect, dessertSelect].forEach((sel) => {
+        if (sel) sel.addEventListener('change', updateWhatsAppLink);
+      });
+
+      updateWhatsAppLink();
+    })();
   </script>
 
 </body>
