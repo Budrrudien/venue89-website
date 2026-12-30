@@ -34,14 +34,14 @@
         tailored to your event.
       </p>
       <div class="menu-filter">
-        <a href="#starters">Starters</a>
-        <a href="#mains">Mains</a>
-        <a href="#desserts">Desserts</a>
+        <a href="#starters" class="tab-btn active" data-target="starters">Starters</a>
+        <a href="#mains" class="tab-btn" data-target="mains">Mains</a>
+        <a href="#desserts" class="tab-btn" data-target="desserts">Desserts</a>
       </div>
     </section>
 
     <!-- 1. Starters -->
-    <section id="starters" class="menu-category">
+    <section id="starters" class="menu-category active">
       <div class="menu-category-header">
         <span class="eyebrow">Course 01</span>
         <h2>Starters</h2>
@@ -160,6 +160,33 @@
     </section>
 
   </main>
+
+  <script>
+    const buttons = document.querySelectorAll('.tab-btn');
+    const sections = document.querySelectorAll('.menu-category');
+
+    function showCategory(id) {
+      buttons.forEach(btn => {
+        btn.classList.toggle('active', btn.dataset.target === id);
+      });
+      sections.forEach(sec => {
+        sec.classList.toggle('active', sec.id === id);
+      });
+    }
+
+    buttons.forEach(btn => {
+      btn.addEventListener('click', (e) => {
+        e.preventDefault();
+        showCategory(btn.dataset.target);
+      });
+    });
+
+    // Support direct links like menu.html#mains
+    const hash = window.location.hash.replace('#', '');
+    if (hash && document.getElementById(hash)) {
+      showCategory(hash);
+    }
+  </script>
 
 </body>
 </html>
