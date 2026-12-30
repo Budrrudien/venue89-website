@@ -155,7 +155,6 @@
             <option value="None">None — Skip Starter</option>
           </select>
         </div>
-        
 
         <div class="builder-field">
           <label for="main-select">Main</label>
@@ -194,7 +193,37 @@
   </main>
 
   <script>
-   // Two-way sync: click menu items <-> dropdown selectors <-> total <-> WhatsApp button
+    // 1. Tab switching between Starters, Mains, and Desserts
+    (function () {
+      const tabs = document.querySelectorAll('.tab-btn');
+      const sections = document.querySelectorAll('.menu-category');
+
+      function showTab(targetId) {
+        tabs.forEach((tab) => {
+          tab.classList.toggle('active', tab.dataset.target === targetId);
+        });
+        sections.forEach((section) => {
+          section.classList.toggle('active', section.id === targetId);
+        });
+      }
+
+      tabs.forEach((tab) => {
+        tab.addEventListener('click', (e) => {
+          e.preventDefault();
+          const targetId = tab.dataset.target;
+          showTab(targetId);
+          history.replaceState(null, '', `#${targetId}`);
+        });
+      });
+
+      // Respect direct links like menu.html#mains or menu.html#desserts on load
+      const hash = window.location.hash.replace('#', '');
+      if (hash && document.getElementById(hash)) {
+        showTab(hash);
+      }
+    })();
+
+    // 2. Two-way sync: click menu items <-> dropdown selectors <-> total <-> WhatsApp button
     (function () {
       const courseMap = [
         { sectionId: 'starters', selectId: 'starter-select' },
