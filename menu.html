@@ -144,7 +144,7 @@
     <section class="menu-cta">
       <h2>Ready to customize your menu?</h2>
       <p class="subtitle">
-        Build your preferred selection below, then send it directly to us on
+        Click any dish above or build your preferred selection below, then send it directly to us on
         WhatsApp for a tailored quote.
       </p>
 
@@ -213,31 +213,13 @@
       showCategory(hash);
     }
 
-    // Auto-populate dropdowns from menu sections and sync WhatsApp link
+    // Two-way sync: click menu items <-> dropdown selectors <-> WhatsApp button
     (function () {
       const courseMap = [
         { sectionId: 'starters', selectId: 'starter-select' },
         { sectionId: 'mains', selectId: 'main-select' },
         { sectionId: 'desserts', selectId: 'dessert-select' }
       ];
-
-      courseMap.forEach(({ sectionId, selectId }) => {
-        const section = document.getElementById(sectionId);
-        const select = document.getElementById(selectId);
-        if (!section || !select) return;
-
-        section.querySelectorAll('.menu-item h3').forEach((heading) => {
-          const item = heading.closest('.menu-item');
-          const priceEl = item ? item.querySelector('.menu-price') : null;
-          const name = heading.textContent.trim();
-          const price = priceEl ? ` (${priceEl.textContent.trim()})` : '';
-
-          const option = document.createElement('option');
-          option.value = name;
-          option.textContent = name + price;
-          select.appendChild(option);
-        });
-      });
 
       const waBtn = document.getElementById('whatsapp-quote-btn');
       const starterSelect = document.getElementById('starter-select');
@@ -255,8 +237,44 @@
         waBtn.href = `https://wa.me/27742540754?text=${encodeURIComponent(message)}`;
       }
 
-      [starterSelect, mainSelect, dessertSelect].forEach((sel) => {
-        if (sel) sel.addEventListener('change', updateWhatsAppLink);
+      function highlightSelectedItem(section, selectedName) {
+        section.querySelectorAll('.menu-item').forEach((card) => {
+          const name = card.querySelector('h3').textContent.trim();
+          card.classList.toggle('selected', name === selectedName);
+        });
+      }
+
+      courseMap.forEach(({ sectionId, selectId }) => {
+        const section = document.getElementById(sectionId);
+        const select = document.getElementById(selectId);
+        if (!section || !select) return;
+
+        // Auto-populate dropdown & attach click handler to each menu item
+        section.querySelectorAll('.menu-item').forEach((card) => {
+          const heading = card.querySelector('h3');
+          const priceEl = card.querySelector('.menu-price');
+          const name = heading.textContent.trim();
+          const price = priceEl ? ` (${priceEl.textContent.trim()})` : '';
+
+          const option = document.createElement('option');
+          option.value = name;
+          option.textContent = name + price;
+          select.appendChild(option);
+
+          card.addEventListener('click', () => {
+            // Toggle off if clicking the already-selected dish
+            const newValue = select.value === name ? 'None' : name;
+            select.value = newValue;
+            highlightSelectedItem(section, newValue);
+            updateWhatsAppLink();
+          });
+        });
+
+        // Sync highlight when user changes the dropdown manually
+        select.addEventListener('change', () => {
+          highlightSelectedItem(section, select.value);
+          updateWhatsAppLink();
+        });
       });
 
       updateWhatsAppLink();
