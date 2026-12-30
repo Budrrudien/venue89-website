@@ -81,13 +81,32 @@ body:has(.snap-container) {
   font-weight: 500;
   text-decoration: none;
   box-shadow: 0 8px 20px rgba(200, 162, 39, 0.25);
-  transition: background 0.2s, transform 0.2s;
+  transition: background 0.2s, transform 0.2s, box-shadow 0.2s;
 }
 
 .btn-gold:hover {
   background: var(--gold-dark);
   color: #ffffff !important;
   transform: translateY(-2px);
+}
+
+.btn-whatsapp {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+}
+
+.wa-icon {
+  width: 20px;
+  height: 20px;
+  flex-shrink: 0;
+}
+
+.btn-whatsapp:hover {
+  background: #25D366;
+  color: #ffffff !important;
+  box-shadow: 0 8px 20px rgba(37, 211, 102, 0.3);
 }
 
 .link-underline {
