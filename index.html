@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>The Venue 89 — Bespoke Catering</title>
+  <title>Menu — The Venue 89</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
@@ -13,199 +13,190 @@
 
   <!-- Fixed Minimal Navbar -->
   <header class="navbar">
-    <a href="#hero" class="logo">The Venue 89</a>
+    <a href="index.html" class="logo">The Venue 89</a>
     <nav class="nav-links">
-      <a href="#plated">Menu</a>
-      <a href="#garden">Services</a>
-      <a href="#gallery">Gallery</a>
-      <a href="#contact">Contact</a>
-      <a href="#contact" class="btn-gold">Book a tasting</a>
+      <a href="index.html#hero">Home</a>
+      <a href="menu.html" style="color: var(--gold-dark);">Menu</a>
+      <a href="index.html#gallery">Gallery</a>
+      <a href="index.html#contact">Contact</a>
+      <a href="index.html#contact" class="btn-gold">Book a tasting</a>
     </nav>
   </header>
 
-  <!-- Full-Screen Snap Container -->
-  <main class="snap-container">
+  <main class="menu-page">
 
-    <!-- 1. Hero -->
-    <section id="hero" class="snap-section hero">
-      <div class="hero-content">
-        <h1 class="hero-brand">The Venue 89</h1>
-        <h2 class="hero-headline">Elegant catering for every<br />cherished occasion</h2>
-        <p class="subtitle">
-          We bring refined culinary artistry and meticulous service to your private
-          events, creating moments that linger on the palate and in the memory.
-        </p>
-        <div class="hero-actions">
-          <a href="#contact" class="btn-gold">Plan your event</a>
-          <a href="#plated" class="link-underline">Our story</a>
-        </div>
+    <!-- Menu Header -->
+    <section class="menu-hero">
+      <span class="eyebrow">Sample Menu</span>
+      <h1>The Catering Menu</h1>
+      <p class="subtitle">
+        A curated preview of seasonal dishes designed for private dinners,
+        receptions, and celebrations. Final menu items and custom pricing are
+        tailored to your event.
+      </p>
+      <div class="menu-filter">
+        <a href="#plated-dinners">Plated Dinners</a>
+        <a href="#garden-receptions">Garden Receptions</a>
+        <a href="#grazing">Artisanal Grazing</a>
+        <a href="#cocktail-hour">Cocktail Hour</a>
+        <a href="#sweet-endings">Sweet Endings</a>
       </div>
     </section>
 
-    <!-- 2. Plated Dinners (Text Left, Image Right) -->
-    <section id="plated" class="snap-section feature">
-      <div class="feature-grid">
-        <div class="feature-text">
-          <span class="eyebrow">Plated Dinners</span>
-          <h2>Refined Seasonal Selections</h2>
-          <p>
-            Our chefs source the finest local ingredients to craft multi-course
-            journeys that celebrate the season. From heirloom vegetables to
-            sustainably sourced proteins, every plate is a canvas.
-          </p>
-          <a href="#gallery" class="link-arrow">View Menu →</a>
-        </div>
-        <div class="feature-image">
-          <img src="https://images.unsplash.com/photo-1544025162-d76694265947?auto=format&fit=crop&w=900&q=80" alt="Plated seasonal dinner" />
-        </div>
+    <!-- 1. Plated Dinners -->
+    <section id="plated-dinners" class="menu-category">
+      <div class="menu-category-header">
+        <span class="eyebrow">Category 01</span>
+        <h2>Plated Dinners</h2>
       </div>
-    </section>
-
-    <!-- 3. Garden Receptions (Image Left, Text Right) -->
-    <section id="garden" class="snap-section feature">
-      <div class="feature-grid reverse">
-        <div class="feature-text">
-          <span class="eyebrow">Garden Receptions</span>
-          <h2>Effortless Outdoor Elegance</h2>
-          <p>
-            Blending nature with sophistication, our garden catering services
-            ensure your outdoor celebration is as seamless as it is beautiful.
-            Custom cocktails and light bites served under the canopy.
-          </p>
-          <a href="#gallery" class="link-arrow">View Menu →</a>
-        </div>
-        <div class="feature-image">
-          <img src="https://images.unsplash.com/photo-1519225421980-715cb0215aed?auto=format&fit=crop&w=900&q=80" alt="Outdoor garden reception table" />
-        </div>
-      </div>
-    </section>
-
-    <!-- 4. Artisanal Grazing (Text Left, Image Right) -->
-    <section id="grazing" class="snap-section feature">
-      <div class="feature-grid">
-        <div class="feature-text">
-          <span class="eyebrow">Artisanal Grazing</span>
-          <h2>Conversational Dining</h2>
-          <p>
-            Lush charcuterie and artisanal cheese displays designed to spark
-            conversation. Each board is curated with house-made preserves,
-            honeycomb, and small-batch crackers.
-          </p>
-          <a href="#gallery" class="link-arrow">View Menu →</a>
-        </div>
-        <div class="feature-image">
-          <img src="https://images.unsplash.com/photo-1626200419199-391ae4be7a41?auto=format&fit=crop&w=900&q=80" alt="Artisanal grazing board" />
-        </div>
-      </div>
-    </section>
-
-    <!-- 5. Cocktail Hour (Image Left, Text Right) -->
-    <section id="cocktail" class="snap-section feature">
-      <div class="feature-grid reverse">
-        <div class="feature-text">
-          <span class="eyebrow">Cocktail Hour</span>
-          <h2>Passed Hors d'Oeuvres</h2>
-          <p>
-            Exquisite bite-sized creations delivered with grace. Our service
-            team moves effortlessly through the crowd, ensuring every guest
-            experiences our signature warmth.
-          </p>
-          <a href="#gallery" class="link-arrow">View Menu →</a>
-        </div>
-        <div class="feature-image">
-          <img src="https://images.unsplash.com/photo-1555244162-803834f70033?auto=format&fit=crop&w=900&q=80" alt="Passed hors d'oeuvres" />
-        </div>
-      </div>
-    </section>
-
-    <!-- 6. Sweet Endings (Text Left, Image Right) -->
-    <section id="desserts" class="snap-section feature">
-      <div class="feature-grid">
-        <div class="feature-text">
-          <span class="eyebrow">Sweet Endings</span>
-          <h2>Patisserie &amp; Dessert Bars</h2>
-          <p>
-            Finish the evening on a high note with our bespoke dessert
-            selections. From delicate macarons to decadent chocolate tarts,
-            each sweet is handcrafted with precision.
-          </p>
-          <a href="#gallery" class="link-arrow">View Menu →</a>
-        </div>
-        <div class="feature-image">
-          <img src="https://images.unsplash.com/photo-1488477181946-6428a0291777?auto=format&fit=crop&w=900&q=80" alt="Patisserie and desserts" />
-        </div>
-      </div>
-    </section>
-
-    <!-- 7. Live Supabase Photo Gallery -->
-    <section id="gallery" class="snap-section gallery-section">
-      <div class="gallery-header">
-        <span class="eyebrow">Our Portfolio</span>
-        <h2>Moments We've Crafted</h2>
-      </div>
-      <!-- Your existing gallery.js populates this automatically -->
-      <div id="gallery-grid" class="gallery-grid"></div>
-    </section>
-
-    <!-- 8. Call to Action + Footer -->
-    <section id="contact" class="snap-section contact-section">
-      <div class="cta-block">
-        <h2>Let's create something extraordinary together</h2>
-        <p class="subtitle">
-          Whether it's an intimate dinner or a grand gala, our team is ready to
-          bring your vision to life with impeccable taste.
-        </p>
-        <a
-          href="https://wa.me/27742540754?text=Hi%20The%20Venue%2089!%20I%27d%20like%20to%20request%20a%20quote%20for%20an%20event."
-          class="btn-gold btn-whatsapp"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <svg class="wa-icon" viewBox="0 0 24 24" aria-hidden="true">
-            <path fill="currentColor" d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91S17.5 2 12.04 2zm5.82 14.01c-.24.68-1.41 1.3-1.95 1.38-.5.07-1.13.1-1.83-.12-.42-.13-.96-.31-1.65-.61-2.9-1.25-4.79-4.17-4.94-4.36-.14-.19-1.18-1.57-1.18-2.99s.75-2.12 1.01-2.41c.26-.29.58-.36.77-.36h.55c.18 0 .42-.07.65.5.24.58.82 2 .89 2.14.07.14.12.31.02.5-.1.19-.14.31-.29.48-.14.17-.3.38-.43.51-.14.14-.29.3-.13.58.17.29.74 1.22 1.59 1.98 1.09.97 2.01 1.27 2.3 1.41.29.14.46.12.63-.07.17-.19.72-.84.91-1.13.19-.29.38-.24.65-.14.26.1 1.68.79 1.97.94.29.14.48.22.55.34.07.12.07.69-.17 1.37z"/>
-          </svg>
-          <span>Request a quote on WhatsApp</span>
-        </a>
-      </div>
-
-      <footer class="site-footer">
-        <div class="footer-grid">
-          <div class="footer-brand">
-            <span class="logo">The Venue 89</span>
-            <p>Curating exceptional culinary experiences for discerning clients.</p>
+      <div class="menu-list">
+        <div class="menu-item">
+          <div class="menu-item-top">
+            <h3>Smoked Butternut Velouté</h3>
+            <span class="menu-price">R110 pp</span>
           </div>
-          <div>
-            <h4>Address &amp; Hours</h4>
-            <p>89 Olieboom Rd<br />Schaapkraal, Cape Town, 7750<br />Mon–Sun: 9:00 AM–8:00 PM</p>
-          </div>
-          <div>
-            <h4>Contact</h4>
-            <p>065 507 4580<br />069 415 7702 / 074 254 0754<br />@thevenue_89</p>
-          </div>
-          <div>
-            <h4>Follow Us</h4>
-            <div class="social-links">
-              <a href="https://www.instagram.com/thevenue_89/" target="_blank" rel="noopener noreferrer" aria-label="Instagram">
-                <img src="instagram.svg" alt="Instagram" width="28" height="28" />
-              </a>
-              <a href="https://www.tiktok.com/@venue.89_sa" target="_blank" rel="noopener noreferrer" aria-label="TikTok">
-                <img src="tiktok.svg" alt="TikTok" width="28" height="28" />
-              </a>
-            </div>
-          </div>
+          <p>Silky roasted butternut soup topped with toasted pumpkin seeds, herb oil, and crispy sage.</p>
         </div>
-        <div class="footer-bottom">
-          <span>© 2026 THE VENUE 89. ALL RIGHTS RESERVED.</span>
-          <span><a href="#">PRIVACY POLICY</a> / <a href="#">TERMS OF SERVICE</a></span>
+        <div class="menu-item">
+          <div class="menu-item-top">
+            <h3>Herb-Crusted Lamb Rack</h3>
+            <span class="menu-price">R340 pp</span>
+          </div>
+          <p>Karoo lamb served with dauphinoise potatoes, roasted heirloom carrots, and red wine jus.</p>
         </div>
-      </footer>
+        <div class="menu-item">
+          <div class="menu-item-top">
+            <h3>Pan-Seared Linefish</h3>
+            <span class="menu-price">R285 pp</span>
+          </div>
+          <p>Fresh local catch with saffron mash, charred broccolini, and lemon beurre blanc.</p>
+        </div>
+        <div class="menu-item">
+          <div class="menu-item-top">
+            <h3>Wild Mushroom Risotto</h3>
+            <span class="menu-price">R220 pp</span>
+          </div>
+          <p>Creamy Arborio rice finished with truffle oil, aged Parmesan crisps, and fresh thyme (Vegetarian).</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. Garden Receptions -->
+    <section id="garden-receptions" class="menu-category">
+      <div class="menu-category-header">
+        <span class="eyebrow">Category 02</span>
+        <h2>Garden Receptions</h2>
+      </div>
+      <div class="menu-list">
+        <div class="menu-item">
+          <div class="menu-item-top">
+            <h3>Roasted Fig &amp; Burrata Salad</h3>
+            <span class="menu-price">R145 pp</span>
+          </div>
+          <p>Fresh seasonal figs, creamy burrata, wild rocket, toasted walnuts, and balsamic glaze.</p>
+        </div>
+        <div class="menu-item">
+          <div class="menu-item-top">
+            <h3>Chargrilled Chicken Skewers</h3>
+            <span class="menu-price">R165 pp</span>
+          </div>
+          <p>Lemon-and-oregano marinated chicken served with tzatziki and warm flatbread.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. Artisanal Grazing -->
+    <section id="grazing" class="menu-category">
+      <div class="menu-category-header">
+        <span class="eyebrow">Category 03</span>
+        <h2>Artisanal Grazing</h2>
+      </div>
+      <div class="menu-list">
+        <div class="menu-item">
+          <div class="menu-item-top">
+            <h3>Classic Grazing Board</h3>
+            <span class="menu-price">R1,450</span>
+          </div>
+          <p>Serves 10–12 guests. Local cheeses, cured meats, olives, honeycomb, seasonal fruit, and crackers.</p>
+        </div>
+        <div class="menu-item">
+          <div class="menu-item-top">
+            <h3>Full Grazing Table Setup</h3>
+            <span class="menu-price">R4,800</span>
+          </div>
+          <p>Serves 35–40 guests. Styled display with gourmet breads, house dips, charcuterie, and fresh garnish.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. Cocktail Hour -->
+    <section id="cocktail-hour" class="menu-category">
+      <div class="menu-category-header">
+        <span class="eyebrow">Category 04</span>
+        <h2>Cocktail Hour</h2>
+      </div>
+      <div class="menu-list">
+        <div class="menu-item">
+          <div class="menu-item-top">
+            <h3>Crispy Beef Bobotie Bites</h3>
+            <span class="menu-price">R95 pp</span>
+          </div>
+          <p>Mini golden filo cups filled with spiced Cape Malay beef bobotie and fruit chutney.</p>
+        </div>
+        <div class="menu-item">
+          <div class="menu-item-top">
+            <h3>Smoked Salmon Blinis</h3>
+            <span class="menu-price">R115 pp</span>
+          </div>
+          <p>Bite-sized buckwheat pancakes topped with whipped dill cream cheese and capers.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. Sweet Endings -->
+    <section id="sweet-endings" class="menu-category">
+      <div class="menu-category-header">
+        <span class="eyebrow">Category 05</span>
+        <h2>Sweet Endings</h2>
+      </div>
+      <div class="menu-list">
+        <div class="menu-item">
+          <div class="menu-item-top">
+            <h3>Dark Chocolate Ganache Tart</h3>
+            <span class="menu-price">R125 pp</span>
+          </div>
+          <p>Rich Belgian chocolate pastry served with salted caramel drizzle and fresh berries.</p>
+        </div>
+        <div class="menu-item">
+          <div class="menu-item-top">
+            <h3>Petite Dessert Bar Package</h3>
+            <span class="menu-price">R160 pp</span>
+          </div>
+          <p>An assorted display of mini lemon meringue tarts, macarons, and brownie bites.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Bottom Call to Action -->
+    <section class="menu-cta">
+      <h2>Ready to customize your menu?</h2>
+      <p class="subtitle">
+        Reach out to us on WhatsApp with your event date and guest count for a tailored quote.
+      </p>
+      <a
+        href="https://wa.me/27742540754?text=Hi%20The%20Venue%2089!%20I%27d%20like%20to%20request%20a%20quote%20for%20an%20event."
+        class="btn-gold btn-whatsapp"
+        target="_blank"
+        rel="noopener noreferrer"
+      >
+        <svg class="wa-icon" viewBox="0 0 24 24" aria-hidden="true">
+          <path fill="currentColor" d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91S17.5 2 12.04 2zm5.82 14.01c-.24.68-1.41 1.3-1.95 1.38-.5.07-1.13.1-1.83-.12-.42-.13-.96-.31-1.65-.61-2.9-1.25-4.79-4.17-4.94-4.36-.14-.19-1.18-1.57-1.18-2.99s.75-2.12 1.01-2.41c.26-.29.58-.36.77-.36h.55c.18 0 .42-.07.65.5.24.58.82 2 .89 2.14.07.14.12.31.02.5-.1.19-.14.31-.29.48-.14.17-.3.38-.43.51-.14.14-.29.3-.13.58.17.29.74 1.22 1.59 1.98 1.09.97 2.01 1.27 2.3 1.41.29.14.46.12.63-.07.17-.19.72-.84.91-1.13.19-.29.38-.24.65-.14.26.1 1.68.79 1.97.94.29.14.48.22.55.34.07.12.07.69-.17 1.37z"/>
+        </svg>
+        <span>Request a quote on WhatsApp</span>
+      </a>
     </section>
 
   </main>
 
-  <!-- Supabase Scripts (Keep your existing connection working) -->
-  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-  <script src="config.js"></script>
-  <script src="gallery.js"></script>
 </body>
 </html>
