@@ -155,6 +155,7 @@
             <option value="None">None — Skip Starter</option>
           </select>
         </div>
+        
 
         <div class="builder-field">
           <label for="main-select">Main</label>
@@ -169,6 +170,11 @@
             <option value="None">None — Skip Dessert</option>
           </select>
         </div>
+      </div>
+
+      <div class="menu-total">
+        <span class="menu-total-label">Estimated Total</span>
+        <span id="total-price" class="menu-total-amount">R0 pp</span>
       </div>
 
       <a
@@ -188,32 +194,7 @@
   </main>
 
   <script>
-    const buttons = document.querySelectorAll('.tab-btn');
-    const sections = document.querySelectorAll('.menu-category');
-
-    function showCategory(id) {
-      buttons.forEach(btn => {
-        btn.classList.toggle('active', btn.dataset.target === id);
-      });
-      sections.forEach(sec => {
-        sec.classList.toggle('active', sec.id === id);
-      });
-    }
-
-    buttons.forEach(btn => {
-      btn.addEventListener('click', (e) => {
-        e.preventDefault();
-        showCategory(btn.dataset.target);
-      });
-    });
-
-    // Support direct links like menu.html#mains
-    const hash = window.location.hash.replace('#', '');
-    if (hash && document.getElementById(hash)) {
-      showCategory(hash);
-    }
-
-    // Two-way sync: click menu items <-> dropdown selectors <-> WhatsApp button
+   // Two-way sync: click menu items <-> dropdown selectors <-> total <-> WhatsApp button
     (function () {
       const courseMap = [
         { sectionId: 'starters', selectId: 'starter-select' },
@@ -222,16 +203,32 @@
       ];
 
       const waBtn = document.getElementById('whatsapp-quote-btn');
+      const totalEl = document.getElementById('total-price');
       const starterSelect = document.getElementById('starter-select');
       const mainSelect = document.getElementById('main-select');
       const dessertSelect = document.getElementById('dessert-select');
 
-      function updateWhatsAppLink() {
+      function getSelectedPrice(select) {
+        const option = select.options[select.selectedIndex];
+        return option && option.dataset.price ? Number(option.dataset.price) : 0;
+      }
+
+      function updateTotalAndWhatsApp() {
+        const total =
+          getSelectedPrice(starterSelect) +
+          getSelectedPrice(mainSelect) +
+          getSelectedPrice(dessertSelect);
+
+        if (totalEl) {
+          totalEl.textContent = `R${total} pp`;
+        }
+
         const message = [
           "Hi The Venue 89! I'd like to request a quote with these menu choices:",
           `• Starter: ${starterSelect.value}`,
           `• Main: ${mainSelect.value}`,
-          `• Dessert: ${dessertSelect.value}`
+          `• Dessert: ${dessertSelect.value}`,
+          `• Estimated Total: R${total} pp`
         ].join('\n');
 
         waBtn.href = `https://wa.me/27742540754?text=${encodeURIComponent(message)}`;
@@ -254,11 +251,13 @@
           const heading = card.querySelector('h3');
           const priceEl = card.querySelector('.menu-price');
           const name = heading.textContent.trim();
-          const price = priceEl ? ` (${priceEl.textContent.trim()})` : '';
+          const priceText = priceEl ? priceEl.textContent.trim() : '';
+          const numericPrice = priceText ? parseInt(priceText.replace(/\D/g, ''), 10) : 0;
 
           const option = document.createElement('option');
           option.value = name;
-          option.textContent = name + price;
+          option.textContent = priceText ? `${name} (${priceText})` : name;
+          option.dataset.price = numericPrice;
           select.appendChild(option);
 
           card.addEventListener('click', () => {
@@ -266,18 +265,18 @@
             const newValue = select.value === name ? 'None' : name;
             select.value = newValue;
             highlightSelectedItem(section, newValue);
-            updateWhatsAppLink();
+            updateTotalAndWhatsApp();
           });
         });
 
-        // Sync highlight when user changes the dropdown manually
+        // Sync highlight & total when user changes the dropdown manually
         select.addEventListener('change', () => {
           highlightSelectedItem(section, select.value);
-          updateWhatsAppLink();
+          updateTotalAndWhatsApp();
         });
       });
 
-      updateWhatsAppLink();
+      updateTotalAndWhatsApp();
     })();
   </script>
 
